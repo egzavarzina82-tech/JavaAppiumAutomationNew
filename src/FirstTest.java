@@ -35,24 +35,132 @@ public class FirstTest {
 
     }
 
-    @Test
-    public void assertElementHasText() {
-        WebElement element_to_init_search = driver.findElementByXPath("//*[contains(@text,'Search Wikipedia')]");
-        element_to_init_search.click();
+   @Test
+   public void searchResults() {
+       waitForElementByXpathAndClick(
+               "//*[contains(@text,'Search Wikipedia')]",
+               "Cannot find search input",
+               5
+       );
 
-        WebElement element_to_enter_search_line = waitForElementPresentByXpath(
+       waitForElementByXpathAndSendKeys(
+               "//*[contains(@text, 'Search Wikipedia')]",
+               "Nobel",
+               "Cannot find search input",
+               5
+       );
+
+       waitForElementPresentByXpath(
+               "//*[@resource-id='org.wikipedia:id/search_results_list']//*[@text='Prizes established by Alfred Nobel in 1895']",
+               "Cannot find Prizes by Alfred Nobel title searching by Nobel",
+               15
+       );
+
+      waitForElementByIdAndClick(
+              "org.wikipedia:id/search_close_btn",
+              "Cannot find close button after search",
+              5
+       );
+
+   }
+
+
+    @Test
+    public void testCancelSearch() {
+        // 1. Нажимаем на строку поиска
+        waitForElementByIdAndClick(
+                "org.wikipedia:id/search_container",
+                "Cannot find search field",
+                5
+        );
+
+        // 2. Вводим текст
+        waitForElementByXpathAndSendKeys(
+                "//*[@resource-id='org.wikipedia:id/search_src_text']",
+                "Nobel",
+                "Cannot find search input field",
+                5
+        );
+
+        // 3. Проверяем, что появились результаты
+        waitForElementPresentByXpath(
+                "//*[@resource-id='org.wikipedia:id/search_results_list']",
+                "Cannot find search results list",
+                10
+        );
+
+        // 4. Нажимаем на крестик (очистка поиска)
+        waitForElementByIdAndClick(
+                "org.wikipedia:id/search_close_btn",
+                "Cannot find X button to cancel search",
+                5
+        );
+
+        // 5. Проверяем, что крестик исчез
+        waitForElementNotPresent(
+                "org.wikipedia:id/search_close_btn",
+                "X is still present on the page",
+                5
+        );
+
+        // 6. Проверяем, что снова видим поле "Search Wikipedia" — вернулись на главный экран
+        waitForElementPresentByXpath(
                 "//*[contains(@text,'Search Wikipedia')]",
-                "Can not find search input",
+                "Cannot return to main screen after closing search",
                 5
         );
     }
+
+
+
+
 
     private WebElement waitForElementPresentByXpath(String xpath, String error_message, long timeoutSeconds) {
         WebDriverWait wait = new WebDriverWait(driver, timeoutSeconds);
         wait.withMessage(error_message + "\n");
         By by = By.xpath(xpath);
-        return wait.until(ExpectedConditions.presenceOfElementLocated(by));
+        return wait.until(
+                ExpectedConditions.presenceOfElementLocated(by));
+    }
+
+    private WebElement waitForElementPresentByXpath(String xpath, String error_message) {
+        return waitForElementPresentByXpath(xpath, error_message, 5);
+    }
+
+    private WebElement waitForElementByXpathAndClick(String xpath, String error_message, long timeoutInSeconds) {
+        WebElement element = waitForElementPresentByXpath(xpath, error_message, timeoutInSeconds);
+        element.click();
+        return element;
+    }
+
+    private WebElement waitForElementByXpathAndSendKeys(String xpath, String value, String error_message, long timeoutInSeconds) {
+        WebElement element = waitForElementPresentByXpath(xpath, error_message, timeoutInSeconds);
+        element.sendKeys(value);
+        return element;
+    }
+    private WebElement waitForElementPresentById(String id, String error_message, long timeoutSeconds) {
+        WebDriverWait wait = new WebDriverWait(driver, timeoutSeconds);
+        wait.withMessage(error_message + "\n");
+        By by = By.id(id);
+        return wait.until(
+                ExpectedConditions.presenceOfElementLocated(by));
+    }
+
+    private void waitForElementByIdAndClick(String id, String error_message, long timeoutInSeconds) {
+        WebDriverWait wait = new WebDriverWait(driver, timeoutInSeconds);
+        wait.withMessage(error_message + "\n");
+        By by = By.id(id);
+        wait.until(ExpectedConditions.elementToBeClickable(by)).click();
     }
 
 
+    private boolean waitForElementNotPresent(String id, String error_message, long timeoutInSeconds) {
+        WebDriverWait wait = new WebDriverWait(driver, timeoutInSeconds);
+        wait.withMessage(error_message + "\n");
+        By by = By.id(id);
+        return wait.until(
+                ExpectedConditions.invisibilityOfElementLocated(by)
+        );
+
+    }
 }
