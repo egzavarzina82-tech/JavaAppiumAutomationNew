@@ -235,6 +235,20 @@ public class FirstTest {
 
 
         swipeUp(2000);
+
+        //Нажимаем на статью с Java
+        waitForElementAndClick(
+                By.id("org.wikipedia:id/page_list_item_title"),
+                        "Cannot find title article 'Java (programming language)'",
+                        5
+                );
+
+        waitForElementNotPresent(
+                By.xpath("//*[@content-desc='Java (programming language)']"),
+                "Article's title is not 'Java (programming language)'",
+                5
+        );
+
     }
 
 
