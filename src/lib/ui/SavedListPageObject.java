@@ -6,21 +6,21 @@ import org.openqa.selenium.By;
 public class SavedListPageObject extends MainPageObject {
 
     private static final String
-            MY_LIST_TITLE = "//*[@resource-id='org.wikipedia:id/item_title' and @text='My list']",
-            ARTICLE_BY_TITLE_TPL = "//*[@resource-id='org.wikipedia:id/page_list_item_title' and @text='{TITLE}']";
+            MY_LIST_TITLE = "xpath://*[@resource-id='org.wikipedia:id/item_title' and @text='My list']",
+            ARTICLE_BY_TITLE_TPL = "xpath://*[@resource-id='org.wikipedia:id/page_list_item_title' and @text='{TITLE}']";
 
     public SavedListPageObject(AppiumDriver driver) {
         super(driver);
     }
 
-    private By getSavedArticleByTitle(String title) {
+    private String getSavedArticleByTitle(String title) {
         String locator = ARTICLE_BY_TITLE_TPL.replace("{TITLE}", title);
-        return By.xpath(locator);
+        return locator;
     }
 
     public void openMyList() {
         this.waitForElementAndClick(
-                By.xpath(MY_LIST_TITLE),
+                MY_LIST_TITLE,
                 "Cannot find saved list 'My list'",
                 5
         );

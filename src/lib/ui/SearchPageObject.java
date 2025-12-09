@@ -6,11 +6,11 @@ import org.openqa.selenium.By;
 public class SearchPageObject extends MainPageObject {
 
     private static final String
-        SEARCH_INIT_ELEMENT = "org.wikipedia:id/search_container",
-        SEARCH_INPUT = "org.wikipedia:id/search_src_text",
-        SEARCH_INIT_ELEMENT_2 = "//*[@resource-id='org.wikipedia:id/page_list_item_title' and @text='Metallica discography']",
-        SEARCH_RESULT = "//android.view.View[@content-desc='Metallica discography']",
-        SEARCH_CANCEL_BUTTON = "org.wikipedia:id/search_close_btn";
+        SEARCH_INIT_ELEMENT = "id:org.wikipedia:id/search_container",
+        SEARCH_INPUT = "id:org.wikipedia:id/search_src_text",
+        SEARCH_INIT_ELEMENT_2 = "xpath://*[@resource-id='org.wikipedia:id/page_list_item_title' and @text='Metallica discography']",
+        SEARCH_RESULT = "xpath://android.view.View[@content-desc='Metallica discography']",
+        SEARCH_CANCEL_BUTTON = "id:org.wikipedia:id/search_close_btn";
 
 
     public SearchPageObject(AppiumDriver driver) {
@@ -23,18 +23,18 @@ public class SearchPageObject extends MainPageObject {
     }
 
     public void initSearchInput() {
-        this.waitForElementPresent(By.id(SEARCH_INIT_ELEMENT),
+        this.waitForElementPresent(SEARCH_INIT_ELEMENT,
                 "cannot find input element",
                 5
         );
-        this.waitForElementAndClick(By.id(SEARCH_INIT_ELEMENT),
+        this.waitForElementAndClick(SEARCH_INIT_ELEMENT,
                 "cannot find and click element",
                 5
         );
     }
 
     public void typeSearchLine(String search_line) {
-        this.waitForElementAndSendKeys(By.id(SEARCH_INPUT),
+        this.waitForElementAndSendKeys(SEARCH_INPUT,
                 search_line,
                 "cannot find and type into search input",
                 5
@@ -42,24 +42,24 @@ public class SearchPageObject extends MainPageObject {
    }
 
    public void waitForSearchResult() {
-        this.waitForElementPresent(By.xpath(SEARCH_INIT_ELEMENT_2),
+        this.waitForElementPresent(SEARCH_INIT_ELEMENT_2,
                 "Cannot find search result 'Metallica discography'",
                 5
         );
-        this.waitForElementAndClick(By.xpath(SEARCH_INIT_ELEMENT_2),
+        this.waitForElementAndClick(SEARCH_INIT_ELEMENT_2,
                 "cannot find and click search result element",
                 5
         );
    }
 
     public void waitForSearchTitle() {
-        this.assertElementPresent(By.xpath(SEARCH_RESULT),
+        this.assertElementPresent(SEARCH_RESULT,
                 "Article title is missing");
 
     }
 
     public void waitForCancelButtonToAppear() {
-        this.waitForElementPresent(By.id(SEARCH_CANCEL_BUTTON),
+        this.waitForElementPresent(SEARCH_CANCEL_BUTTON,
                 "Cannot search 'Cancel' button",
                 5
         );
@@ -67,7 +67,7 @@ public class SearchPageObject extends MainPageObject {
 
     public void waitForCancelButtonToDissappear() {
         this.waitForElementNotPresent(
-                By.id(SEARCH_CANCEL_BUTTON),
+                SEARCH_CANCEL_BUTTON,
                 "Search cancel button is still present",
                 5
         );
@@ -75,7 +75,8 @@ public class SearchPageObject extends MainPageObject {
 
 
     public void waitForClickCancelSearch() {
-        this.waitForElementAndClick(By.id(SEARCH_CANCEL_BUTTON),
+        this.waitForElementAndClick(
+                SEARCH_CANCEL_BUTTON,
                 "Cannot find and click 'Cancel' button",
                 5
         );
@@ -83,7 +84,7 @@ public class SearchPageObject extends MainPageObject {
 
     public void clickByArticleWithSubstring(String substring) {
         String search_result_xpath = getResultSearchElement(substring);
-        this.waitForElementAndClick(By.xpath(search_result_xpath),
+        this.waitForElementAndClick(search_result_xpath,
                 "Cannot find and click search result with substring" + substring,
                 10
         );
